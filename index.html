@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grocery Shop Management System</title>
+<style>
+:root{--chalk:#1f3d2b;--chalk2:#2c5a3f;--tag:#ffd84d;--paper:#fffdf6;--ink:#16231b;--red:#d7263d;--muted:#5b6b61;--line:#d9d6c8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;color:var(--ink);background:#f4f3ec;line-height:1.6}
+a{color:var(--chalk2)}
+:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+/* hero */
+header{background:var(--chalk);color:#fff;padding:56px 0 64px}
+header .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(34px,5vw,54px);line-height:1.1;margin:0 0 16px}
+header p{font-size:18px;color:#d5e6da;margin:0 0 22px;max-width:46ch}
+.btns a{display:inline-block;padding:11px 20px;border-radius:6px;font-weight:700;text-decoration:none;margin:0 10px 10px 0}
+.b1{background:var(--tag);color:var(--ink)}
+.b2{border:2px solid #fff;color:#fff}
+
+/* receipt */
+.receipt{background:var(--paper);color:var(--ink);font-family:'Courier New',monospace;font-size:14px;padding:22px 22px 26px;
+  transform:rotate(1.5deg);box-shadow:0 14px 30px #0006;
+  -webkit-mask:radial-gradient(circle 7px at 7px 100%,#0000 98%,#000) bottom/14px 100% repeat-x;
+  mask:radial-gradient(circle 7px at 7px 100%,#0000 98%,#000) bottom/14px 100% repeat-x}
+.receipt h2{font-size:15px;text-align:center;margin:0 0 2px;letter-spacing:1px}
+.receipt .sub{text-align:center;color:var(--muted);font-size:12px;margin-bottom:12px;border-bottom:2px dashed var(--line);padding-bottom:10px}
+.receipt .row{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.receipt .tot{border-top:2px dashed var(--line);margin-top:10px;padding-top:10px;font-weight:700;font-size:17px}
+.receipt .tot span:last-child{background:var(--tag);padding:0 8px}
+.receipt .up{color:var(--red);font-size:12px;margin-top:8px}
+
+/* sections */
+section{padding:48px 0 8px}
+h2.t{font-family:Georgia,serif;font-size:30px;margin:0 0 6px;color:var(--chalk)}
+.lead{color:var(--muted);margin:0 0 24px;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0;border:2px solid var(--chalk)}
+.grid div{padding:18px 20px;border-right:2px solid var(--chalk);border-bottom:2px solid var(--chalk);background:var(--paper)}
+.grid h3{margin:0 0 4px;font-size:17px;color:var(--chalk)}
+.grid p{margin:0;font-size:14.5px;color:var(--muted)}
+
+table{width:100%;border-collapse:collapse;background:var(--paper);border:2px solid var(--chalk)}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+th{background:var(--chalk);color:#fff}
+td:first-child{font-weight:700;white-space:nowrap}
+.scroll{overflow-x:auto}
+
+ol.steps{padding-left:22px;max-width:70ch}
+ol.steps li{margin-bottom:10px}
+code{background:#e8e5d6;padding:2px 6px;border-radius:4px;font-size:14px}
+.note{background:var(--tag);padding:14px 18px;border-radius:6px;margin-top:20px;max-width:70ch;font-size:15px}
+
+footer{margin-top:56px;background:var(--chalk);color:#cfe3d5;padding:26px 0;font-size:14px}
+
+@media(max-width:760px){header .wrap{grid-template-columns:1fr}.receipt{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div>
+      <h1>Grocery Shop Management System</h1>
+      <p>One place for the shop owner to keep customers, orders, prices and stock. Totals are calculated automatically and stock goes down with every order.</p>
+      <div class="btns">
+        <a class="b1" href="#run">How to run it</a>
+        <a class="b2" href="#tech">Technologies used</a>
+      </div>
+    </div>
+    <div class="receipt" aria-label="Sample bill">
+      <h2>BILL #12</h2>
+      <div class="sub">Janvi · Pending</div>
+      <div class="row"><span>Rice 2 kg × ₹55</span><span>₹110</span></div>
+      <div class="row"><span>Milk 1 litre × ₹56</span><span>₹56</span></div>
+      <div class="row"><span>Toor Dal 1 kg × ₹160</span><span>₹160</span></div>
+      <div class="row tot"><span>Grand Total</span><span>₹326</span></div>
+      <div class="up">▲ Toor Dal rate increased</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="features">
+  <h2 class="t">What the owner can do</h2>
+  <p class="lead">The site is made for the shop owner only. Customers are added and managed by the owner.</p>
+  <div class="grid">
+    <div><h3>Secure login</h3><p>Owner login with hashed passwords. A logged-in owner can add another owner account.</p></div>
+    <div><h3>Customers</h3><p>Add, edit, search and delete customers. Each customer page shows their orders and delivery status.</p></div>
+    <div><h3>Orders and bills</h3><p>Pick a customer, enter quantities, and the price and grand total are filled in automatically.</p></div>
+    <div><h3>Stock tracking</h3><p>Stock reduces when an order is saved. An order is refused if there is not enough stock.</p></div>
+    <div><h3>Rate changes</h3><p>Change a price and the old one is kept, so the owner sees whether the rate went up or down.</p></div>
+    <div><h3>Dashboard</h3><p>Customers, orders, pending orders, total sales, low-stock items and a 7-day sales chart.</p></div>
+  </div>
+</section>
+
+<section id="tech">
+  <h2 class="t">Technologies used</h2>
+  <p class="lead">Built and tested on XAMPP (Apache and MySQL).</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Language</th><th>Used for</th><th>Files</th></tr>
+    <tr><td>HTML</td><td>Page structure, forms and tables</td><td>All <code>.php</code> pages</td></tr>
+    <tr><td>CSS</td><td>Design, colours, layout</td><td><code>style.css</code></td></tr>
+    <tr><td>JavaScript</td><td>Live total while typing quantities, show/hide password</td><td><code>new_order.php</code>, <code>footer.php</code></td></tr>
+    <tr><td>PHP</td><td>Login, saving data, stock logic, bills</td><td><code>login.php</code>, <code>save_order.php</code>, <code>products.php</code> …</td></tr>
+    <tr><td>MySQL</td><td>Storing all data</td><td><code>setup.sql</code></td></tr>
+  </table>
+  </div>
+</section>
+
+<section id="db">
+  <h2 class="t">Database tables</h2>
+  <p class="lead">Customers and products are kept in separate tables.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Table</th><th>Holds</th></tr>
+    <tr><td>owners</td><td>Owner name, email, hashed password</td></tr>
+    <tr><td>customers</td><td>Name, phone, email, delivery address</td></tr>
+    <tr><td>products</td><td>Name, unit, category, price, previous price, stock, minimum stock</td></tr>
+    <tr><td>orders</td><td>Customer, date, total, status (Pending or Delivered)</td></tr>
+    <tr><td>order_items</td><td>Product, quantity, price at the time of the order, amount</td></tr>
+  </table>
+  </div>
+</section>
+
+<section id="run">
+  <h2 class="t">How to run it</h2>
+  <p class="lead">The project needs PHP and MySQL, so it runs on your own computer with XAMPP.</p>
+  <ol class="steps">
+    <li>Install XAMPP and start <b>Apache</b> and <b>MySQL</b>.</li>
+    <li>Copy the project folder to <code>C:\xampp\htdocs\grocery</code>.</li>
+    <li>Open <code>localhost/phpmyadmin</code>, go to the <b>SQL</b> tab, paste the contents of <code>setup.sql</code> and press <b>Go</b>.</li>
+    <li>Open <code>localhost/grocery/owner_setup.php</code> and create the owner account. This works only once.</li>
+    <li>Open <code>localhost/grocery/</code> and log in.</li>
+  </ol>
+  <div class="note">This page is only a description of the project. GitHub Pages cannot run PHP or MySQL, so the working site runs locally with XAMPP.</div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Mini project · Built with HTML, CSS, JavaScript, PHP and MySQL</div>
+</footer>
+
+</body>
+</html>
